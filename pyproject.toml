@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fishny"
+version = "0.1.0"
+description = "A NY-state fishing-spot recommender that ranks public waters by stocking activity, weather, and drive time."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Enoch Bunnell", email = "enochbunnell@gmail.com" },
+]
+keywords = ["fishing", "new-york", "recommender", "weather", "outdoors"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "requests>=2.31",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+# Installs a `fishny` command on PATH that calls fishny.cli:main.
+fishny = "fishny.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/freedomgamingtv/Fishing-in-NY"
+Issues = "https://github.com/freedomgamingtv/Fishing-in-NY/issues"
+
+[tool.setuptools.packages.find]
+include = ["fishny*"]
+exclude = ["tests*", "data*", "output*", "examples*"]
